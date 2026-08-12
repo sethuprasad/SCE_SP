@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Sanghi Investigator Hub — Research Development">
+<title>Sanghi Investigator Hub</title>
+
+<style>
+:root{
+  --navy:#061b33;
+  --navy-2:#082d50;
+  --blue:#0b5d8e;
+  --blue-2:#0a79ad;
+  --gold:#f4bd32;
+  --gold-2:#ffd76a;
+  --ink:#132238;
+  --muted:#63748a;
+  --paper:#f5f8fc;
+  --line:rgba(16,47,78,.12);
+  --white:#fff;
+  --shadow:0 24px 70px rgba(5,25,46,.12);
+  --radius:24px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Segoe UI",Inter,Arial,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 10% 0%,rgba(11,121,173,.07),transparent 28rem),
+    linear-gradient(180deg,#fff 0%,#f7faff 100%);
+}
+a{color:inherit}
+.page{max-width:1260px;margin:0 auto;padding:28px 24px 70px}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;
+  min-height:410px;
+  overflow:hidden;
+  border-radius:32px;
+  color:#fff;
+  background:
+    radial-gradient(circle at 83% 18%,rgba(244,189,50,.24),transparent 18rem),
+    radial-gradient(circle at 15% 110%,rgba(10,121,173,.38),transparent 25rem),
+    linear-gradient(135deg,#031629 0%,#062b4b 52%,#03182d 100%);
+  box-shadow:var(--shadow);
+}
+.hero:before{
+  content:"";
+  position:absolute;inset:0;opacity:.62;
+  background-image:
+    linear-gradient(90deg,transparent 0 48%,rgba(255,255,255,.055) 48.2%,transparent 48.5%),
+    linear-gradient(0deg,transparent 0 48%,rgba(255,255,255,.045) 48.2%,transparent 48.5%);
+  background-size:150px 150px;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 25%,#000 100%);
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  width:620px;height:620px;
+  right:-260px;top:-270px;
+  border:1px solid rgba(244,189,50,.45);
+  border-radius:50%;
+  box-shadow:
+    0 0 0 55px rgba(244,189,50,.035),
+    0 0 0 110px rgba(244,189,50,.025),
+    0 0 0 165px rgba(244,189,50,.018);
+}
+.hero-inner{position:relative;z-index:2;padding:48px 54px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:8px 13px;border:1px solid rgba(255,255,255,.18);
+  border-radius:999px;background:rgba(255,255,255,.07);
+  backdrop-filter:blur(10px);
+  text-transform:uppercase;letter-spacing:.14em;
+  font-size:11px;font-weight:700;color:#d9e9f5;
+}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px rgba(244,189,50,.12)}
+.hero h1{
+  max-width:800px;margin:26px 0 10px;
+  font-size:clamp(42px,6vw,76px);
+  line-height:.98;letter-spacing:-.045em;
+}
+.hero h1 span{
+  display:block;
+  background:linear-gradient(90deg,#fff 0%,#d8f0ff 55%,#f9cf59 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-sub{font-size:18px;color:#c9d9e8;max-width:650px;line-height:1.6}
+.profile{
+  display:flex;align-items:center;gap:13px;margin-top:30px;
+}
+.avatar{
+  width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,#fff,#bcd8e8);
+  color:#0a3152;font-weight:800;
+  border:2px solid rgba(255,255,255,.45);
+}
+.profile strong{display:block;font-size:14px}
+.profile small{display:block;color:#a9c2d5;margin-top:2px}
+
+/* ---------- NAV ---------- */
+.nav{
+  position:relative;z-index:5;
+  margin:-34px 24px 50px;
+  display:flex;gap:8px;justify-content:center;flex-wrap:wrap;
+  padding:9px;
+  border:1px solid rgba(255,255,255,.7);
+  background:rgba(255,255,255,.86);
+  backdrop-filter:blur(18px);
+  border-radius:18px;
+  box-shadow:0 18px 45px rgba(5,30,55,.13);
+}
+.nav a{
+  text-decoration:none;padding:12px 18px;border-radius:12px;
+  font-size:13px;font-weight:700;color:#486077;
+  transition:.2s ease;
+}
+.nav a:hover,.nav a.active{background:var(--navy);color:#fff;transform:translateY(-1px)}
+
+/* ---------- SECTION UTILITIES ---------- */
+.section{margin:0 0 72px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:24px}
+.kicker{
+  color:var(--blue);font-size:11px;text-transform:uppercase;
+  letter-spacing:.18em;font-weight:800;margin-bottom:7px;
+}
+h2{margin:0;font-size:clamp(28px,3vw,42px);letter-spacing:-.035em}
+.lead{color:var(--muted);line-height:1.7;max-width:720px;margin:10px 0 0}
+
+/* ---------- FEATURE ---------- */
+.feature{
+  position:relative;overflow:hidden;min-height:340px;
+  border-radius:28px;
+  background:
+    linear-gradient(90deg,rgba(2,20,37,.96) 0%,rgba(2,20,37,.78) 45%,rgba(2,20,37,.22) 100%),
+    linear-gradient(135deg,#e8edf2,#b7c1ca);
+  box-shadow:var(--shadow);
+}
+.feature:before{
+  content:"NAU";
+  position:absolute;right:5%;top:18px;
+  font-weight:900;font-size:clamp(100px,17vw,220px);
+  letter-spacing:-.08em;color:#0e2850;opacity:.13;
+}
+.feature:after{
+  content:"";
+  position:absolute;inset:0;
+  background:
+    repeating-linear-gradient(160deg,transparent 0 45px,rgba(244,189,50,.12) 46px 47px,transparent 48px 95px);
+  opacity:.35;
+}
+.feature-content{position:relative;z-index:2;padding:52px;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end}
+.feature-tag{
+  width:max-content;padding:7px 11px;border-radius:8px;
+  background:rgba(244,189,50,.16);border:1px solid rgba(244,189,50,.35);
+  color:#ffe18a;font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:800;
+}
+.feature h3{font-size:clamp(32px,4vw,54px);margin:18px 0 6px;color:#fff;letter-spacing:-.04em}
+.feature p{margin:0;color:#d5e4ef;font-size:17px;max-width:620px;line-height:1.6}
+
+/* ---------- NEWS ---------- */
+.news-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:20px}
+.news-card{
+  position:relative;overflow:hidden;min-height:250px;
+  border:1px solid var(--line);border-radius:22px;
+  background:#fff;box-shadow:0 12px 40px rgba(8,32,55,.06);
+  text-decoration:none;transition:.25s ease;
+}
+.news-card:hover{transform:translateY(-5px);box-shadow:0 22px 55px rgba(8,32,55,.12)}
+.news-visual{height:145px;background:
+  radial-gradient(circle at 75% 25%,rgba(244,189,50,.45),transparent 11rem),
+  linear-gradient(135deg,#0b5d8e,#06203a);
+  position:relative;overflow:hidden;
+}
+.news-visual:after{
+  content:"";position:absolute;inset:-40px;
+  background:repeating-linear-gradient(145deg,transparent 0 28px,rgba(255,255,255,.09) 29px 30px,transparent 31px 58px);
+}
+.news-body{padding:22px}
+.news-label{font-size:10px;color:var(--blue);font-weight:800;text-transform:uppercase;letter-spacing:.15em}
+.news-title{font-size:18px;font-weight:750;line-height:1.35;margin:8px 0}
+.news-meta{font-size:12px;color:#7c8a99}
+
+/* ---------- RESOURCE HUB ---------- */
+.resource-shell{
+  display:grid;grid-template-columns:1.65fr .85fr;gap:22px;align-items:stretch;
+}
+.resource-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;overflow:hidden;border-radius:26px;box-shadow:var(--shadow)}
+.resource-card{
+  min-height:185px;position:relative;overflow:hidden;padding:30px;
+  color:#fff;text-decoration:none;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  background:
+    radial-gradient(circle at 85% 15%,rgba(244,189,50,.3),transparent 9rem),
+    linear-gradient(145deg,#0a608d,#031c34);
+  transition:.25s ease;
+}
+.resource-card:first-child{grid-row:span 2;min-height:372px}
+.resource-card:before{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(145deg,transparent 0 31px,rgba(255,255,255,.08) 32px 33px,transparent 34px 66px);
+  opacity:.65;
+}
+.resource-card:after{
+  content:"";position:absolute;width:14px;height:14px;border-radius:50%;
+  right:24px;top:26px;background:var(--gold);
+  box-shadow:0 0 0 7px rgba(244,189,50,.11);
+}
+.resource-card > *{position:relative;z-index:2}
+.resource-card small{font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:#b8d7e9;font-weight:800}
+.resource-card h3{font-size:25px;letter-spacing:-.025em;margin:7px 0 0}
+.resource-card p{font-size:13px;color:#c5d8e6;line-height:1.55;max-width:380px;margin:9px 0 0}
+.actions{display:grid;gap:12px;align-content:center}
+.action{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:18px 20px;border-radius:17px;
+  background:#fff;border:1px solid var(--line);
+  box-shadow:0 10px 28px rgba(8,32,55,.055);
+  text-decoration:none;transition:.2s ease;
+}
+.action:hover{transform:translateX(5px);border-color:rgba(11,93,142,.35);box-shadow:0 15px 35px rgba(8,32,55,.1)}
+.action span:first-child{font-weight:750;font-size:14px}
+.arrow{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:#edf6fb;color:var(--blue);font-weight:900}
+
+/* ---------- MISSION ---------- */
+.mission{
+  display:grid;grid-template-columns:.75fr 1.25fr;gap:55px;align-items:start;
+  padding:42px;border-radius:28px;background:#fff;border:1px solid var(--line);box-shadow:0 12px 45px rgba(8,32,55,.055)
+}
+.mission .big{
+  font-size:clamp(27px,3vw,40px);line-height:1.1;letter-spacing:-.04em;font-weight:750;
+}
+.mission p{margin:0;color:#566a7e;line-height:1.85;font-size:16px}
+
+/* ---------- GOALS ---------- */
+.goals{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.goal{
+  padding:26px;border-radius:20px;background:#fff;border:1px solid var(--line);
+  box-shadow:0 10px 32px rgba(8,32,55,.045);transition:.2s ease;
+}
+.goal:hover{transform:translateY(-4px);box-shadow:0 20px 42px rgba(8,32,55,.09)}
+.num{font-size:11px;color:var(--gold);font-weight:900;letter-spacing:.14em}
+.goal h3{font-size:16px;margin:14px 0 8px}
+.goal p{font-size:13px;line-height:1.65;color:#687b8d;margin:0}
+
+/* ---------- METRICS ---------- */
+.metrics{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:15px;
+}
+.metric{
+  padding:27px;border-radius:20px;color:#fff;
+  background:linear-gradient(145deg,#082e50,#041a31);
+  position:relative;overflow:hidden;
+}
+.metric:after{content:"";position:absolute;width:110px;height:110px;right:-50px;top:-50px;border:1px solid rgba(244,189,50,.35);border-radius:50%}
+.metric strong{display:block;font-size:36px;letter-spacing:-.04em}
+.metric span{display:block;margin-top:4px;color:#aac2d3;font-size:12px}
+
+/* ---------- EVENTS ---------- */
+.events{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.event{
+  padding:22px;border:1px solid var(--line);border-radius:20px;background:#fff;
+  display:flex;gap:16px;box-shadow:0 10px 30px rgba(8,32,55,.045)
+}
+.date{
+  width:58px;height:62px;flex:0 0 58px;border-radius:13px;
+  background:#edf6fb;color:#075982;display:flex;flex-direction:column;align-items:center;justify-content:center
+}
+.date small{font-size:9px;text-transform:uppercase;font-weight:800}
+.date b{font-size:23px}
+.event h3{font-size:15px;margin:2px 0 6px}
+.event p{font-size:12px;color:#778797;margin:0;line-height:1.5}
+
+/* ---------- FOOTER ---------- */
+.footer{
+  padding:30px;border-radius:22px;
+  background:linear-gradient(135deg,#041a30,#082f52);
+  color:#c6d8e6;text-align:center;font-size:12px;
+}
+.footer strong{color:#fff}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:980px){
+  .resource-shell,.news-grid,.mission{grid-template-columns:1fr}
+  .goals{grid-template-columns:repeat(2,1fr)}
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .events{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+  .page{padding:14px 12px 40px}
+  .hero{min-height:430px;border-radius:24px}
+  .hero-inner{padding:32px 25px}
+  .hero h1{font-size:44px}
+  .nav{margin:-25px 12px 36px}
+  .nav a{flex:1 1 40%;text-align:center}
+  .feature-content{padding:30px;min-height:300px}
+  .resource-grid,.goals{grid-template-columns:1fr}
+  .resource-card:first-child{grid-row:auto;min-height:260px}
+  .metrics{grid-template-columns:1fr 1fr}
+  .section{margin-bottom:52px}
+  .section-head{display:block}
+}
+@media(max-width:430px){
+  .metrics{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<main class="page">
+
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <div class="eyebrow"><i></i> College of Engineering · Research</div>
+      <h1>Sanghi <span>Investigator Hub</span></h1>
+      <p class="hero-sub">
+        A modern research-development experience connecting investigators
+        with funding, proposal support, research resources, and strategic
+        opportunities.
+      </p>
+      <div class="profile">
+        <div class="avatar">MS</div>
+        <div><strong>Michael W. Shafer</strong><small>Associate Dean of Research</small></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Primary">
+    <a class="active" href="#research">Research</a>
+    <a href="#news">News</a>
+    <a href="#resources">Resources</a>
+    <a href="#mission">Mission</a>
+    <a href="#goals">Goals</a>
+    <a href="#events">Events</a>
+  </nav>
+
+  <section class="section" id="research">
+    <div class="feature">
+      <div class="feature-content">
+        <div class="feature-tag">Research Development</div>
+        <h3>Build the next great idea.</h3>
+        <p>Strategic support for discovery, collaboration, proposal development, awards, and research impact.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="news">
+    <div class="section-head">
+      <div>
+        <div class="kicker">Stay informed</div>
+        <h2>Research news</h2>
+        <p class="lead">Highlights, funding intelligence, opportunities, and stories from across the College.</p>
+      </div>
+    </div>
+    <div class="news-grid">
+      <a class="news-card" href="#">
+        <div class="news-visual"></div>
+        <div class="news-body">
+          <div class="news-label">Opportunity</div>
+          <div class="news-title">Agency information collection activities and new research opportunities.</div>
+          <div class="news-meta">July 5, 2025 · Research Development</div>
+        </div>
+      </a>
+      <a class="news-card" href="#">
+        <div class="news-visual"></div>
+        <div class="news-body">
+          <div class="news-label">Infrastructure</div>
+          <div class="news-title">OVPR Research Infrastructure Support</div>
+          <div class="news-meta">November 6, 2025 · Research Development</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="resources">
+    <div class="section-head">
+      <div>
+        <div class="kicker">Research lifecycle</div>
+        <h2>Support, from idea to impact.</h2>
+      </div>
+    </div>
+
+    <div class="resource-shell">
+      <div class="resource-grid">
+        <a class="resource-card" href="#">
+          <small>Explore the hub</small>
+          <h3>College Research Support Resources</h3>
+          <p>Find guidance, tools, contacts, templates, and resources for every stage of your research journey.</p>
+        </a>
+        <a class="resource-card" href="#">
+          <small>Before the award</small>
+          <h3>Proposal Support</h3>
+        </a>
+        <a class="resource-card" href="#">
+          <small>After the award</small>
+          <h3>Post-Award Support</h3>
+        </a>
+      </div>
+
+      <div class="actions">
+        <a class="action" href="#"><span>Research achievement? Share it.</span><span class="arrow">→</span></a>
+        <a class="action" href="#"><span>Research hurdle? Reach out.</span><span class="arrow">→</span></a>
+        <a class="action" href="#"><span>Request proposal support.</span><span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="mission">
+    <div class="kicker">Why we exist</div>
+    <div class="mission">
+      <div class="big">Accelerating research that matters.</div>
+      <p>
+        The Associate Dean of Research advances the research, scholarly, and
+        creative mission of the college by supporting faculty, staff, and
+        students across the full research lifecycle. The team fosters a
+        collaborative, ethical, and inclusive research environment that
+        enhances research quality, increases external funding, promotes
+        interdisciplinary engagement, and amplifies the broader impacts of
+        scholarship on society.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="goals">
+    <div class="section-head">
+      <div>
+        <div class="kicker">Strategic priorities</div>
+        <h2>Our goals</h2>
+      </div>
+    </div>
+    <div class="goals">
+      <article class="goal"><div class="num">01</div><h3>Build research capacity</h3><p>Help faculty and students develop competitive research programs through proposal, compliance, project, and strategy support.</p></article>
+      <article class="goal"><div class="num">02</div><h3>Grow external funding</h3><p>Identify opportunities, strengthen competitiveness, and foster partnerships with agencies, industry, tribal nations, and communities.</p></article>
+      <article class="goal"><div class="num">03</div><h3>Advance interdisciplinary research</h3><p>Connect engineering disciplines and campus partners to address complex real-world challenges.</p></article>
+      <article class="goal"><div class="num">04</div><h3>Support faculty & students</h3><p>Provide mentorship, training, and professional development that builds research skills and leadership capacity.</p></article>
+      <article class="goal"><div class="num">05</div><h3>Promote inclusive research</h3><p>Champion equitable, ethical, and responsible practices across diverse research teams and collaborations.</p></article>
+      <article class="goal"><div class="num">06</div><h3>Increase visibility & impact</h3><p>Strengthen dissemination, broader-impact planning, and alignment with institutional and funding priorities.</p></article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div><div class="kicker">By the numbers</div><h2>SCE research metrics</h2></div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><strong>—</strong><span>Active research projects</span></div>
+      <div class="metric"><strong>—</strong><span>External funding</span></div>
+      <div class="metric"><strong>—</strong><span>Faculty investigators</span></div>
+      <div class="metric"><strong>—</strong><span>Research partnerships</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="events">
+    <div class="section-head">
+      <div><div class="kicker">What's next</div><h2>Research events</h2><p class="lead">Upcoming workshops, proposal sessions, information briefings, and research community events.</p></div>
+    </div>
+    <div class="events">
+      <article class="event"><div class="date"><small>Sep</small><b>08</b></div><div><h3>Research Development Workshop</h3><p>Tuesday · 12:00 PM–1:00 PM</p></div></article>
+      <article class="event"><div class="date"><small>Sep</small><b>15</b></div><div><h3>Proposal Strategy Session</h3><p>Tuesday · 12:00 PM–1:00 PM</p></div></article>
+      <article class="event"><div class="date"><small>Oct</small><b>01</b></div><div><h3>Research Funding Briefing</h3><p>Thursday · 12:00 PM–1:00 PM</p></div></article>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <strong>Sanghi College of Engineering</strong> · Research Development · Investigator Hub
+  </footer>
+</main>
+</body>
+</html>
